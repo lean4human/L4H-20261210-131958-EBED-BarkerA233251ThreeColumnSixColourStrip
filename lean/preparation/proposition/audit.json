@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one the board has three cells. At height zero the empty array fails the top-left requirement.",
+      "clause": "array-count",
+      "conclusion": "The filter cardinality counts each admissible array exactly once and returns a natural number.",
+      "definitions": "Fin n × Fin 3 → Fin 6 represents zero-based row and column labels and the six entries 0 through 5.",
+      "dependencies": "Finset.univ supplies all functions on the finite cell domain. Decidability of a233251Legal provides filter membership.",
+      "hypotheses": "The finite filter requires the top-left entry, horizontal and antidiagonal exclusions, and row-major precedence together.",
+      "nonvacuity": "The single row (0,1,0) lies in the input space and satisfies every acceptance condition at height one.",
+      "quantifiers": "For each positive integer height n the count ranges over every array with n rows and exactly three columns.",
+      "scope_and_credit": "The fixed three-column counting object is R. H. Hardin’s OEIS A233251 NAME. Barker conjectured its generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no possible row witness. At height one the only possible row witness is the first row.",
+      "clause": "top-left",
+      "conclusion": "At positive height the existential requires exactly that the entry at row zero and column zero is zero.",
+      "definitions": "The pair (i, 0) denotes the entry of column zero in the chosen row. The witness equation identifies row zero uniquely.",
+      "dependencies": "The Lean witness uses the finite row type, its natural value, and the first column of Fin 3.",
+      "hypotheses": "The top-left clause belongs to the legality predicate and must hold alongside the adjacency and colour-order clauses.",
+      "nonvacuity": "The row (0,1,0) meets the condition, while the row (1,0,1) fails it despite having admissible horizontal bonds.",
+      "quantifiers": "For each array a witness i must be a row of the board and have natural value zero.",
+      "scope_and_credit": "The prescribed top-left zero comes directly from Hardin’s NAME, shared by the frozen manuscript and target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single row still has two horizontal bonds. The pair indexing ends at columns one and two.",
+      "clause": "horizontal-bonds",
+      "conclusion": "Both pairs of consecutive cells in every row must pass the two tests, matching the exclusion of t and 5−t next to t.",
+      "definitions": "The indices j.castSucc and j.succ in Fin 3 have values j and j+1. The sum uses the entries as natural numbers.",
+      "dependencies": "The row predicate is applied to each row by a233251Legal. Fin 2 gives exactly the two in-range starting columns.",
+      "hypotheses": "The endpoints of each indicated horizontal edge are required to differ and have sum unequal to five.",
+      "nonvacuity": "The pair (0,1) passes both tests. The pairs (1,1) and (0,5) exhibit the equality and complementary-value exclusions.",
+      "quantifiers": "Every row i with 0 ≤ i < n has the two required horizontal tests indexed by j in Fin 2.",
+      "scope_and_credit": "The horizontal exclusion is part of Hardin’s definition in the OEIS NAME and of the frozen three-column problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 there is no successor-row test. At n≥2 the last row occurs as the lower row in the final pair.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The legality predicate checks both antidiagonal bonds between consecutive rows. These and the horizontal bonds exhaust the adjacency rules.",
+      "definitions": "The endpoints are column j+1 of the current row and column j of the next row, using j.succ and j.castSucc.",
+      "dependencies": "The call in a233251Legal uses the natural successor bound and passes the current row first to a233251Antidiagonal.",
+      "hypotheses": "The bound i+1<n supplies the successor row index. The endpoints obey the same inequality and natural-sum exclusion as horizontal bonds.",
+      "nonvacuity": "At height two, two copies of (0,1,0) pass because the antidiagonal endpoint pairs are (1,0) and (0,1).",
+      "quantifiers": "Every row i having i+1<n is paired with its successor row. Both j=0 and j=1 are checked for each such pair of rows.",
+      "scope_and_credit": "Hardin’s NAME specifies the antidiagonal direction. The fixed A233251 dossier gives these same two ordered coordinate pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent trigger colour imposes no witness condition. At the first cell there can be no prior witness.",
+      "clause": "row-major-precedence",
+      "conclusion": "The two implications encode the prescribed relative order of first appearances for colours that occur.",
+      "definitions": "Earlier means a strictly smaller row index or the same row and a strictly smaller column, as a233251Prior requires.",
+      "dependencies": "The predecessor relation uses the two finite indices. The two implications meet in a233251Normal and are applied in a233251Legal.",
+      "hypotheses": "The legality filter starts both seen flags at false, so the required witnesses lie inside the array.",
+      "nonvacuity": "The row (0,1,2) has an earlier 1 for the 2. The row (0,1,3) fails the additional prior-2 condition for the 3.",
+      "quantifiers": "For every cell bearing 2, 3 or 4 there exists an earlier cell bearing 1. Every cell bearing 3 also has an earlier 2.",
+      "scope_and_credit": "The row-major normalization is given by Hardin’s OEIS NAME and spelled out in the fixed A233251 dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no row witness. At n=1 the first-row witness exists and the usual adjacency and order rules apply.",
+      "clause": "zero-height",
+      "conclusion": "The literal filtered count at n=0 is zero, giving the manuscript’s degree-zero coefficient.",
+      "definitions": "At n=0 the unrestricted function space has an empty array, and the top-left existence test rejects it.",
+      "dependencies": "The implementation of a233251Count delegates the boundary case to the existential in a233251Legal.",
+      "hypotheses": "OEIS A233251 has OFFSET 1,1. The manuscript extends the sequence to degree zero using a(0)=0.",
+      "nonvacuity": "A zero coefficient at height zero is compatible with nonempty positive-height counts, beginning with the OEIS value a(1)=3.",
+      "quantifiers": "The generating function uses every nonnegative degree, with degree zero supplied by a separate counting convention.",
+      "scope_and_credit": "The original positive indexing is Hardin’s. The zero extension is explicit in the frozen manuscript and agrees with Barker’s numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the count is zero. Formal power series coefficients have a meaning at every degree independently of analytic convergence.",
+      "clause": "series-coefficients",
+      "conclusion": "The constructed series is F(x)=∑ a(n)xⁿ with exactly the unweighted array count at degree n.",
+      "definitions": "The term PowerSeries.mk takes the function mapping n to the integer cast of the natural count a233251Count n.",
+      "dependencies": "The series construction and X are provided by Mathlib PowerSeries. The coefficient cast fixes the integer base ring.",
+      "hypotheses": "The manuscript places the ordinary generating function in the formal power series ring over the integers.",
+      "nonvacuity": "The first positive degree carries the actual one-row count. The displayed OEIS initial terms supply positive coefficients.",
+      "quantifiers": "PowerSeries.mk sets the coefficient at every natural degree n, including all positive heights and degree zero.",
+      "scope_and_credit": "The ordinary generating series is the interpretation of the G.f. line in Barker’s dated conjecture and the frozen convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is zero on both sides. The coefficient of x on the right is three, matching the first OEIS term.",
+      "clause": "generating-function-identity",
+      "conclusion": "Multiplication by that unit gives exactly (1−8x)(1−48x)F(x)=x(3−64x), equivalent to the displayed quotient.",
+      "definitions": "The denominator is the product of 1−8x and 1−48x, and the numerator is x(3−64x).",
+      "dependencies": "The equivalence uses the constant-term criterion for units in integer formal series. The Lean target uses ring multiplication and equality.",
+      "hypotheses": "The product of denominator factors has constant term one, making it a unit in the integer formal power series ring.",
+      "nonvacuity": "The left series is specified by literal finite counts, and the explicit numerator is nonzero with coefficient three at degree one.",
+      "quantifiers": "The proposition asserts equality of complete formal series and thereby equality at every coefficient.",
+      "scope_and_credit": "Barker proposed the identity on 2018-10-10. The fixed TrureTuring result proves this positive equality for the same literal counts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e38ca37ab8afb29e3de5504806e22b3cd2b426b42cfa6bbf3a5be4f5769a69d2",
+  "repository": "lean4human/L4H-20261210-131958-EBED-BarkerA233251ThreeColumnSixColourStrip",
+  "reviewer_operation": "site-review-LUDI6n2em9PMhkKY498ckmpQfL1PgxINCLU3eBHgbYM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME and OFFSET fix the board, alphabet, admissibility and positive indexing. The frozen README specifies the zero extension and the ordinary series. Its quotient is the first formula in Barker’s dated conjecture block. The eight rows cover all of these obligations through the positive Lean equality. The unit denominator justifies clearing it. The equivalent closed form and initialized recurrence describe the same sequence.",
+  "source_digest": "2766832dd3fef3b2d4769f3ae22cc2292c18ba51d66f93e8534f49759100041c",
+  "target_id": "proposition"
+}
