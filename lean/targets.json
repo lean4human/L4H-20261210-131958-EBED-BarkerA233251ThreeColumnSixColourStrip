@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131958-EBED-BarkerA233251ThreeColumnSixColourStrip",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $a(n)$ count the $n\\times 3$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying all of the following rules. Index rows and columns from $0$.\n\n- The top-left entry is $0$.\n- For each row $0\\le i<n$ and each $j\\in\\{0,1\\}$, the entries in $(i,j)$ and $(i,j+1)$ differ and do not sum to $5$. Impose the same rule on $(i,j+1)$ and $(i+1,j)$ whenever $i+1<n$.\n- In row-major order, reading each row from left to right, every occurrence of $2$, $3$ or $4$ is preceded by a $1$, and every occurrence of $3$ is preceded by a $2$.\n\nSet $a(0)=0$ and let $F(x)=\\sum_{n\\ge 0}a(n)x^n$. Prove Barker's conjecture that\n$$\nF(x)=\\frac{x(3-64x)}{(1-8x)(1-48x)}.\n$$",
+          "title": "Barker's generating-function conjecture for the three-column six-colour strip (OEIS A233251)",
+          "value": "The rational generating function determines the count for every height and exhibits the two geometric growth rates $8$ and $48$."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $a(n)$ 为满足以下条件的 $n\\times 3$ 数组的个数，数组元素取自 $\\{0,1,2,3,4,5\\}$，行、列均从 $0$ 编号。\n\n- 左上角的元素为 $0$。\n- 对每个 $0\\le i<n$ 和每个 $j\\in\\{0,1\\}$，位置 $(i,j)$ 与 $(i,j+1)$ 上的元素不同，且两者之和不为 $5$。当 $i+1<n$ 时，位置 $(i,j+1)$ 与 $(i+1,j)$ 上的元素也满足这一条件。\n- 按行优先顺序从左到右逐行读取时，每个 $2$、$3$ 或 $4$ 的前面至少有一个 $1$，且每个 $3$ 的前面至少有一个 $2$。\n\n取 $a(0)=0$，并令 $F(x)=\\sum_{n\\ge 0}a(n)x^n$。证明巴克的猜想\n$$\nF(x)=\\frac{x(3-64x)}{(1-8x)(1-48x)}.\n$$",
+          "title": "巴克关于三列六色条带生成函数的猜想（OEIS A233251）",
+          "value": "这一有理生成函数确定了所有高度的计数，并显示两种几何增长率 $8$ 和 $48$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A233251, revision 9, FORMULA, first line of the conjecture block attributed to Colin Barker on October 10, 2018 (the G.f. line). NAME and OFFSET specify the count and its indexing.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin defined the sequence in 2013. Colin Barker conjectured its generating function and the equivalent closed form on October 10, 2018. The cited TrureTuring theorem proves the full formal power series identity for the literal array count.",
+        "revision": "ff58de92a794bdb2b350e47f5884fd89caf12874",
+        "sha256": "2766832dd3fef3b2d4769f3ae22cc2292c18ba51d66f93e8534f49759100041c"
+      },
+      "state": "preparing",
+      "target_digest": "74cec79d0dbf3585d86124961a690a9cd4290985dc1d7ab6b20293f8f014ac3e"
+    }
+  }
 }
