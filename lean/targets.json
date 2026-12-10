@@ -24,6 +24,30 @@
           "value": "这一有理生成函数确定了所有高度的计数，并显示两种几何增长率 $8$ 和 $48$。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty board fails the first-cell requirement, a one-row board has no antidiagonal tests, and the formal denominator has constant coefficient one.",
+        "correspondence": {
+          "conclusion": "The fixed target asserts the positive generating-function equality with numerator x(3−64x) and denominator factors 1−8x and 1−48x, expressed after multiplication by the denominator.",
+          "correspondence": "Fin 2 selects two bonds at each applicable position, the finite successor bound gives the antidiagonal pairs, and false initial flags make the predecessor witnesses internal to the array. The denominator is a unit.",
+          "definitions": "Rows and columns are finite zero-based indices, entries belong to Fin 6, the count filters all arrays, and the generating function uses the resulting counts as integer coefficients.",
+          "hypotheses": "The first cell is zero, horizontal and antidiagonal endpoint pairs differ and have sum unequal to five, and the row-major occurrence rules require the stated earlier colours.",
+          "reviewer": "site-review-LUDI6n2em9PMhkKY498ckmpQfL1PgxINCLU3eBHgbYM",
+          "scope": "This is the all-height A233251 identity for width three. Barker’s closed form and the recurrence with the positive initial terms give the same sequence. A233175 and the structural research prompts have their own source coordinates.",
+          "source_statement": "OEIS A233251, revision 9, gives the six-colour strip in NAME, starts at index 1 in OFFSET, and states Barker’s generating function in FORMULA on 2018-10-10."
+        },
+        "dependencies": "The frozen target imports Mathlib. The separate candidate proof uses the count and theorem in HardinA233251TriangleStrip at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "The source uses integer n≥1 for board heights and includes degree zero by convention. Lean uses Fin n × Fin 3 → Fin 6, natural cardinalities and PowerSeries ℤ.",
+        "evidence": {
+          "audit_sha256": "ab6884f43d1d078f9f43abbea18b894ab505b83426d6af8f3d5fc703543d79f8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e38ca37ab8afb29e3de5504806e22b3cd2b426b42cfa6bbf3a5be4f5769a69d2"
+        },
+        "nonvacuity": "The row (0,1,0) is admissible at height one and gives a witness for positive height. The OEIS initial coefficients 3 and 104 corroborate the positive indexing.",
+        "preparer": "site-publication-ff58de92a794bdb2b350e47f5884fd89caf12874",
+        "reviewer": "site-review-LUDI6n2em9PMhkKY498ckmpQfL1PgxINCLU3eBHgbYM",
+        "source_sha256": "2766832dd3fef3b2d4769f3ae22cc2292c18ba51d66f93e8534f49759100041c",
+        "target_digest": "74cec79d0dbf3585d86124961a690a9cd4290985dc1d7ab6b20293f8f014ac3e"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "ff58de92a794bdb2b350e47f5884fd89caf12874",
         "sha256": "2766832dd3fef3b2d4769f3ae22cc2292c18ba51d66f93e8534f49759100041c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74cec79d0dbf3585d86124961a690a9cd4290985dc1d7ab6b20293f8f014ac3e"
     }
   }
